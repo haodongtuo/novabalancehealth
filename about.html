@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | NowaBalanceHealth LLC</title>
+    <title>About Us | NovaBalance Health LLC</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
@@ -21,15 +21,15 @@
             <div class="flex justify-between h-16 md:h-20 items-center">
                 <div class="flex items-center">
                     <a href='/'>
-                        <img src="logo.png" alt="NowaBalanceHealth Logo" class="h-12 md:h-16 w-auto object-contain" />
+                        <img src="/logo.png" alt="NovaBalance Health Logo" class="h-12 md:h-16 w-auto object-contain" />
                     </a>
                 </div>
                 <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
-                    <a class='text-slate-500 hover:text-[#00B4D8] px-3 py-2 text-sm font-medium' href='/'>Home</a>
-                    <a class='text-slate-500 hover:text-[#00B4D8] px-3 py-2 text-sm font-medium' href='/#products'>Shop</a>
+                    <a class='hidden' href='/'>Home</a>
+                    <a class='hidden' href='/#products'>Shop</a>
                     <a class='text-[#00B4D8] px-3 py-2 text-sm font-medium border-b-2 border-[#00B4D8]' href='/about'>About Us</a>
                     <a class='text-slate-500 hover:text-[#00B4D8] px-3 py-2 text-sm font-medium' href='/contact'>Contact</a>
-                    <button class="bg-[#00B4D8] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Cart system demo: go back to home page to purchase.')">Cart</button>
+                    <button class="bg-[#00B4D8] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-blue-600 transition" onclick="toggleCart()">Cart</button>
                 </div>
             </div>
         </div>
@@ -136,5 +136,45 @@
         </div>
     </footer>
 
-</body>
-</html>
+
+<div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] flex justify-end">
+        <div class="w-full max-w-md bg-white h-full shadow-xl flex flex-col">
+            <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-[#0A2540]">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-slate-500 hover:text-slate-800 text-2xl font-bold">&times;</button>
+            </div>
+            <div id="cart-items" class="p-6 flex-grow overflow-y-auto space-y-4">
+                <p class="text-slate-500 text-center mt-10" id="empty-cart-msg">Your cart is empty.</p>
+            </div>
+            <div class="p-6 border-t border-slate-200 bg-slate-50">
+                <div class="flex justify-between mb-4">
+                    <span class="font-bold text-[#0A2540]">Total:</span>
+                    <span class="font-bold text-[#00B4D8]" id="cart-total">$0.00</span>
+                </div>
+                <!-- Stripe/Payment Integration Mock -->
+                <button onclick="processCheckout()" id="checkout-btn" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Secure Checkout 🔒
+                </button>
+                <div class="flex justify-center mt-3 gap-2">
+                    <span class="text-xs text-slate-400">Powered by <strong>Stripe</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="payment-success" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[200] flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-[#0A2540] mb-2">Payment Successful!</h2>
+            <p class="text-slate-500 mb-6">Thank you for your order. A receipt has been sent to your email.</p>
+            <button onclick="closeSuccess()" class="bg-[#0A2540] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#00B4D8] transition w-full">Continue Shopping</button>
+        </div>
+    </div>
+
+<script>
+        // Cart + Stripe Checkout live in /cart.js (loaded below).
+</script>
+    <script src="/cart.js"></script>
+</body></html>

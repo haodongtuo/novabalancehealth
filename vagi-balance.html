@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VagiBalance�?| NowaBalanceHealth LLC</title>
+    <title>VagiBalance™| NovaBalance Health LLC</title>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org/",
       "@type": "Product",
-      "name": "VagiBalance�?,
-      "description": "VagiBalance�?is a gentle vaginal care gel designed to help maintain a healthy vaginal pH environment and support everyday feminine comfort. Lightweight, non-irritating, pH-balanced formula.",
+      "name": "VagiBalance™",
+      "description": "VagiBalance™is a gentle vaginal care gel designed to help maintain a healthy vaginal pH environment and support everyday feminine comfort. Lightweight, non-irritating, pH-balanced formula.",
       "brand": {
         "@type": "Brand",
         "name": "NovaBalance Health"
       },
       "url": "https://novabalancehealth.com/vagi-balance.html",
+      "image": "https://novabalancehealth.com/images/vagibalance-box.jpg",
       "category": "Women's Health / Intimate Care",
       "offers": {
         "@type": "Offer",
         "priceCurrency": "USD",
-        "price": "39.99",
+        "price": "29.99",
         "availability": "https://schema.org/InStock",
         "url": "https://novabalancehealth.com/vagi-balance.html",
         "seller": {
@@ -60,16 +61,16 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 md:h-20 items-center">
                 <div class="flex items-center">
-                    <a href='/'>
-                        <img src="logo.png" alt="NowaBalanceHealth Logo" class="h-12 md:h-16 w-auto object-contain" />
+                    <a id="brand-home-link" href='/'>
+                        <img src="/logo.png" alt="NovaBalance Health Logo" class="h-12 md:h-16 w-auto object-contain" />
                     </a>
                 </div>
                 <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
-                    <a class='text-slate-500 hover:text-[#00B4D8] px-3 py-2 text-sm font-medium' href='/'>Home</a>
-                    <a class='text-[#00B4D8] px-3 py-2 text-sm font-medium border-b-2 border-[#00B4D8]' href='/#products'>Shop</a>
+                    <a class='hidden' href='/'>Home</a>
+                    <a class='hidden' href='/#products'>Shop</a>
                     <a class='text-slate-500 hover:text-[#00B4D8] px-3 py-2 text-sm font-medium' href='/about'>About Us</a>
                     <a class='text-slate-500 hover:text-[#00B4D8] px-3 py-2 text-sm font-medium' href='/contact'>Contact</a>
-                    <button class="bg-[#00B4D8] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Cart system demo: go back to home page to purchase.')">Cart</button>
+                    <button class="bg-[#00B4D8] text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-blue-600 transition" onclick="toggleCart()">Cart</button>
                 </div>
             </div>
         </div>
@@ -77,37 +78,39 @@
 
     <!-- Product Detail Section -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <a class='text-slate-500 hover:text-[#00B4D8] inline-flex items-center mb-8' href='/'>
+        <a id="back-to-products" class='text-slate-500 hover:text-[#00B4D8] inline-flex items-center mb-8' href='/'>
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             Back to Products
         </a>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
             <!-- Product Image -->
-            <div class="bg-white rounded-2xl p-8 border border-slate-200 flex flex-col items-center justify-center min-h-[400px]">
-                <div class="text-slate-400 text-lg mb-4">[High-Resolution Image of VagiBalance�?Bottle]</div>
-                <div class="flex gap-2 mt-4">
-                    <span class="w-2 h-2 rounded-full bg-[#00B4D8]"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-200"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+            <div class="bg-white rounded-2xl p-4 md:p-6 border border-slate-200">
+                <img id="gallery-main" src="/images/vagibalance-box.jpg" alt="VagiBalance™ Feminine Comfort Gel — box of 5 single-use applicators" class="w-full rounded-xl object-contain" />
+                <div class="grid grid-cols-4 gap-2 mt-3">
+                    <button type="button" onclick="setGallery(this)" class="gallery-thumb rounded-lg overflow-hidden border-2 border-[#00B4D8]"><img src="/images/vagibalance-box.jpg" alt="VagiBalance™ box and applicator" class="w-full h-20 object-cover" loading="lazy" /></button>
+                    <button type="button" onclick="setGallery(this)" class="gallery-thumb rounded-lg overflow-hidden border-2 border-transparent"><img src="/images/vagibalance-open-angled.jpg" alt="VagiBalance™ open box with 5 applicators" class="w-full h-20 object-cover" loading="lazy" /></button>
+                    <button type="button" onclick="setGallery(this)" class="gallery-thumb rounded-lg overflow-hidden border-2 border-transparent"><img src="/images/vagibalance-open-front.jpg" alt="VagiBalance™ 5 single-use applicators in tray" class="w-full h-20 object-cover" loading="lazy" /></button>
+                    <button type="button" onclick="setGallery(this)" class="gallery-thumb rounded-lg overflow-hidden border-2 border-transparent"><img src="/images/vagibalance-ingredients.jpg" alt="VagiBalance™ ingredients and warnings on box back" class="w-full h-20 object-cover" loading="lazy" /></button>
                 </div>
+                <p class="text-center text-xs text-slate-400 mt-3">5 Single-Use Applicators × 3 ml · NFC authenticity tag inside every box</p>
             </div>
 
             <!-- Product Info -->
             <div class="flex flex-col">
                 <div class="flex justify-between items-start mb-4">
-                    <h1 class="text-4xl font-bold text-[#0A2540]">VagiBalance�?/h1>
-                    <span id="product-price" class="text-2xl font-bold text-[#00B4D8]">$39.99</span>
+                    <h1 class="text-4xl font-bold text-[#0A2540]">VagiBalance™</h1>
+                    <span id="product-price" class="text-2xl font-bold text-[#00B4D8]">$29.99</span>
                 </div>
                 <h2 class="text-lg text-slate-500 font-medium mb-4">Vaginal pH Balance Gel</h2>
                 
                 <div class="flex items-center gap-2 mb-6">
-                    <div class="flex text-yellow-400">★★★★�?/div>
+                    <div class="flex text-yellow-400">★★★★★</div>
                     <span class="text-slate-500 text-sm">(128 Reviews)</span>
                 </div>
                 
                 <p class="text-slate-600 mb-6 leading-relaxed">
-                    VagiBalance�?is a gentle vaginal care gel designed to help maintain a healthy vaginal pH environment and support everyday feminine comfort. The formula is designed for women seeking simple and effective intimate care as part of their personal wellness routine.
+                    VagiBalance™is a gentle vaginal care gel designed to help maintain a healthy vaginal pH environment and support everyday feminine comfort. The formula is designed for women seeking simple and effective intimate care as part of their personal wellness routine.
                 </p>
 
                 <!-- Key Benefits (Short version) -->
@@ -140,7 +143,7 @@
                     
                     <div>
                         <h4 class="font-bold text-[#0A2540] text-base border-b pb-1 mb-2">Formula Features</h4>
-                        <p class="mb-2">VagiBalance�?is formulated with carefully selected ingredients to support vaginal comfort and hydration. Key characteristics include:</p>
+                        <p class="mb-2">VagiBalance™is formulated with carefully selected ingredients to support vaginal comfort and hydration. Key characteristics include:</p>
                         <ul class="list-disc pl-5 space-y-1">
                             <li>pH-balanced formulation</li>
                             <li>Lightweight and non-irritating gel texture</li>
@@ -151,7 +154,7 @@
 
                     <div>
                         <h4 class="font-bold text-[#0A2540] text-base border-b pb-1 mb-2">Who It’s For</h4>
-                        <p class="mb-2">VagiBalance�?may be suitable for women who:</p>
+                        <p class="mb-2">VagiBalance™may be suitable for women who:</p>
                         <ul class="list-disc pl-5 space-y-1">
                             <li>Want to maintain vaginal pH balance</li>
                             <li>Experience occasional dryness or discomfort</li>
@@ -170,7 +173,7 @@
                 </div>
 
                 <div class="mt-auto flex flex-col gap-3">
-                    <button class="w-full bg-[#00B4D8] text-white font-bold py-4 rounded-xl hover:bg-blue-600 transition shadow-lg text-lg flex items-center justify-center gap-2" onclick="alert('Item added! (Return to home page for cart checkout in this demo)')">
+                    <button class="w-full bg-[#00B4D8] text-white font-bold py-4 rounded-xl hover:bg-blue-600 transition shadow-lg text-lg flex items-center justify-center gap-2" onclick="addToCart('vagibalance')">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         Add to Cart
                     </button>
@@ -180,6 +183,48 @@
         </div>
     </div>
 
+    <!-- Product Story Sections -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-20">
+        <section>
+            <h2 class="text-3xl font-bold text-[#0A2540] text-center mb-4">Daily Feminine Comfort</h2>
+            <p class="text-slate-500 text-center max-w-2xl mx-auto mb-8">Gentle care for a healthier you — pH-friendly, soothing, and moisturizing support for everyday intimate wellness.</p>
+            <img src="/images/vagibalance-benefits.jpg" alt="VagiBalance™ benefits — pH-friendly, soothing, moisturizing daily feminine comfort" class="w-full max-w-3xl mx-auto rounded-2xl border border-slate-200 shadow-sm" loading="lazy" />
+        </section>
+        <section>
+            <h2 class="text-3xl font-bold text-[#0A2540] text-center mb-4">How to Use</h2>
+            <p class="text-slate-500 text-center max-w-2xl mx-auto mb-8">Simple steps for daily comfort. Hygienic single-use applicators — no mess, discreet care anytime, anywhere.</p>
+            <img src="/images/vagibalance-how-to-use.jpg" alt="How to use VagiBalance™ — clean hands, remove applicator, apply as directed, dispose after use" class="w-full max-w-3xl mx-auto rounded-2xl border border-slate-200 shadow-sm" loading="lazy" />
+        </section>
+        <section>
+            <h2 class="text-3xl font-bold text-[#0A2540] text-center mb-4">Clean Ingredients, Thoughtful Packaging</h2>
+            <p class="text-slate-500 text-center max-w-2xl mx-auto mb-8">Botanical extracts in a pH-balanced formula — free from parabens and unnecessary additives, cruelty-free, and never tested on animals.</p>
+            <img src="/images/vagibalance-ingredients.jpg" alt="VagiBalance™ ingredients — Water, Glycerin, Lactic Acid, Aloe, Panthenol, Hyaluronic Acid and Beta-Glucan" class="w-full max-w-3xl mx-auto rounded-2xl border border-slate-200 shadow-sm" loading="lazy" />
+        </section>
+        <section>
+            <h2 class="text-3xl font-bold text-[#0A2540] text-center mb-4">Tap. Verify. Trust.</h2>
+            <p class="text-slate-500 text-center max-w-2xl mx-auto mb-8">Every box carries an NFC smart tag. Tap it with your smartphone for instant authenticity verification and usage guidance — no app required, no personal data collected.</p>
+            <img src="/images/vagibalance-nfc-verify.jpg" alt="Verify your VagiBalance™ with the built-in NFC tag — instant authenticity check" class="w-full max-w-3xl mx-auto rounded-2xl border border-slate-200 shadow-sm" loading="lazy" />
+            <div class="text-center mt-8">
+                <a href="/verify" class="inline-block bg-[#0A2540] hover:bg-[#00B4D8] text-white font-bold py-3 px-8 rounded-lg transition duration-300">Verify Your Product</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function setGallery(btn) {
+            var img = btn.querySelector('img');
+            var main = document.getElementById('gallery-main');
+            main.src = img.src;
+            main.alt = img.alt;
+            var thumbs = document.querySelectorAll('.gallery-thumb');
+            for (var i = 0; i < thumbs.length; i++) {
+                thumbs[i].classList.remove('border-[#00B4D8]');
+                thumbs[i].classList.add('border-transparent');
+            }
+            btn.classList.remove('border-transparent');
+            btn.classList.add('border-[#00B4D8]');
+        }
+    </script>
     <script>
         function toggleDetails() {
             const detailsDiv = document.getElementById('full-details');
@@ -207,5 +252,66 @@
             if (p) document.getElementById("product-price").textContent = "$" + p.price.toFixed(2);
           }).catch(function(){});
     </script>
-</body>
-</html>
+
+<div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] flex justify-end">
+        <div class="w-full max-w-md bg-white h-full shadow-xl flex flex-col">
+            <div class="p-6 border-b border-slate-200 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-[#0A2540]">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-slate-500 hover:text-slate-800 text-2xl font-bold">&times;</button>
+            </div>
+            <div id="cart-items" class="p-6 flex-grow overflow-y-auto space-y-4">
+                <p class="text-slate-500 text-center mt-10" id="empty-cart-msg">Your cart is empty.</p>
+            </div>
+            <div class="p-6 border-t border-slate-200 bg-slate-50">
+                <div class="flex justify-between mb-4">
+                    <span class="font-bold text-[#0A2540]">Total:</span>
+                    <span class="font-bold text-[#00B4D8]" id="cart-total">$0.00</span>
+                </div>
+                <!-- Stripe/Payment Integration Mock -->
+                <button onclick="processCheckout()" id="checkout-btn" class="w-full bg-green-600 text-white font-bold py-3 rounded-lg hover:bg-green-700 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Secure Checkout 🔒
+                </button>
+                <div class="flex justify-center mt-3 gap-2">
+                    <span class="text-xs text-slate-400">Powered by <strong>Stripe</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="payment-success" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[200] flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-[#0A2540] mb-2">Payment Successful!</h2>
+            <p class="text-slate-500 mb-6">Thank you for your order. A receipt has been sent to your email.</p>
+            <button onclick="closeSuccess()" class="bg-[#0A2540] text-white px-6 py-2 rounded-lg font-semibold hover:bg-[#00B4D8] transition w-full">Continue Shopping</button>
+        </div>
+    </div>
+
+<script>
+        // Cart + Stripe Checkout live in /cart.js (loaded above).
+
+        // Single-product mode.
+        // verify.html sends NFC visitors here with ?nfc=1. In that flow the customer
+        // scanned one specific bottle, so every route back to the multi-product
+        // storefront is hidden and only this product stays reachable.
+        (function applyNfcSingleProductMode() {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('nfc') !== '1') return;
+
+            var brand = document.getElementById('brand-home-link');
+            if (brand) {
+                brand.removeAttribute('href');
+                brand.style.cursor = 'default';
+            }
+
+            var back = document.getElementById('back-to-products');
+            if (back) back.classList.add('hidden');
+
+            var exits = document.querySelectorAll('a[href="/"], a[href="/#products"], a[href="/index.html"]');
+            for (var i = 0; i < exits.length; i++) exits[i].classList.add('hidden');
+        })();
+</script>
+    <script src="/cart.js"></script>
+</body></html>

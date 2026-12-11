@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /ova-balance
+Disallow: /ova-balance.html
+Disallow: /product.html
+Disallow: /product
