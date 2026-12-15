@@ -241,6 +241,25 @@
 
 <script>
         // Cart + Stripe Checkout live in /cart.js (loaded above).
+
+        // Single-product mode (2026-12-15).
+        // verify.html sends NFC visitors here with ?nfc=1. ProstaBalance is hidden
+        // from the homepage, so in this flow every route back to the storefront
+        // (logo, Back to Products, About) is removed — only this product and
+        // checkout stay reachable, fully isolated from VagiBalance.
+        (function applyNfcSingleProductMode() {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('nfc') !== '1') return;
+            var exits = document.querySelectorAll('a[href="/"], a[href="/#products"], a[href="/index.html"], a[href="/about"]');
+            for (var i = 0; i < exits.length; i++) {
+                if (exits[i].querySelector('img')) {
+                    exits[i].removeAttribute('href');
+                    exits[i].style.cursor = 'default';
+                } else {
+                    exits[i].classList.add('hidden');
+                }
+            }
+        })();
 </script>
     <script src="/cart.js"></script>
 </body></html>
