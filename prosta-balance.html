@@ -250,8 +250,8 @@
         // (logo, Back to Products, About) is removed — only this product and
         // checkout stay reachable, fully isolated from VagiBalance.
         (function applyNfcSingleProductMode() {
-            var params = new URLSearchParams(window.location.search);
-            if (params.get('nfc') !== '1') return;
+            // Always isolated (2026-12-18): no route back to VagiBalance,
+            // with or without ?nfc=1.
             var exits = document.querySelectorAll('a[href="/"], a[href="/#products"], a[href="/index.html"], a[href="/about"]');
             for (var i = 0; i < exits.length; i++) {
                 if (exits[i].querySelector('img')) {
