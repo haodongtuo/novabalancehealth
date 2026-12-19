@@ -183,7 +183,7 @@ exports.handler = async function (event) {
     shipping_options,
     allow_promotion_codes: true, // Stripe renders the discount-code box for us
     billing_address_collection: 'auto',
-    shipping_address_collection: { allowed_countries: ['US'] },
+    shipping_address_collection: { allowed_countries: ['US', 'CN'] },
     phone_number_collection: { enabled: false },
     success_url: `${SITE_ORIGIN}/order-success.html?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${SITE_ORIGIN}/order-cancelled.html`,
