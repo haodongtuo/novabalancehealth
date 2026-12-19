@@ -262,6 +262,30 @@
                 }
             }
         })();
+
+        // Swipe left/right on the main photo to move through the gallery.
+        (function gallerySwipe() {
+            var main = document.getElementById('prosta-main-img');
+            if (!main) return;
+            var thumbs = Array.prototype.slice.call(main.parentElement.querySelectorAll('img:not(#prosta-main-img)'));
+            var startX = null;
+            main.style.touchAction = 'pan-y';
+            main.addEventListener('touchstart', function (e) { startX = e.changedTouches[0].clientX; }, { passive: true });
+            main.addEventListener('touchend', function (e) {
+                if (startX === null) return;
+                var dx = e.changedTouches[0].clientX - startX;
+                startX = null;
+                if (Math.abs(dx) < 40) return;
+                var cur = thumbs.findIndex(function (t) { return t.src === main.src; });
+                if (cur < 0) cur = 0;
+                var next = (cur + (dx < 0 ? 1 : -1) + thumbs.length) % thumbs.length;
+                main.src = thumbs[next].src;
+                thumbs.forEach(function (t, i) {
+                    t.classList.toggle('border-[#00B4D8]', i === next);
+                    t.classList.toggle('border-transparent', i !== next);
+                });
+            }, { passive: true });
+        })();
 </script>
     <script src="/cart.js"></script>
 </body></html>
